@@ -65,7 +65,7 @@ export function TerminalEntry({ entry }: { entry: Entry }) {
       <pre
         role="img"
         aria-label={entry.art.label}
-        className="shrink-0 self-end sm:self-auto select-none font-sans text-[5px] sm:text-[7px] leading-none"
+        className="shrink-0 self-end sm:self-auto font-sans text-[5px] sm:text-[7px] leading-none"
       >
         {entry.art.rows.join("\n")}
       </pre>
