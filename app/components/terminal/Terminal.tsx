@@ -19,6 +19,8 @@ export default function Terminal() {
 
   // Start typing right away with a mouse; on touch this would pop up the keyboard.
   useEffect(() => {
+    // Keep what was typed before the scripts loaded.
+    if (inputRef.current?.value) terminal.edit(inputRef.current.value);
     if (window.matchMedia("(pointer: fine)").matches) inputRef.current?.focus();
   }, []);
 
@@ -99,6 +101,9 @@ export default function Terminal() {
 
       {/* On small screens the input gets its own line, so there is room to type. */}
       <form
+        // Outside a <dialog> this makes the native submit do nothing, so pressing Enter
+        // before the scripts have loaded does not reload the page.
+        method="dialog"
         onSubmit={(event) => {
           event.preventDefault();
           terminal.submit();
