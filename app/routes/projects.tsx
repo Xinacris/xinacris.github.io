@@ -15,7 +15,7 @@ const projects = [
     name: "Akşama Ne Var",
     stack: "Next.js · Supabase",
     status: "WIP",
-    url: "https://aksama-ne-var.vercel.app/",
+    url: "https://aksama-ne-var.mustafalieren.tr/",
     description:
       "A dinner-decision app for couples and households. Swipe to match on meals together, turn the matches into a weekly plan, and share one shopping list, so \"what's for dinner?\" stops being a nightly debate",
     note: "Demo is live. A fully working version is in progress",
@@ -24,7 +24,7 @@ const projects = [
     name: "WhatToWatch",
     stack: "Next.js · TMDB API",
     status: "live",
-    url: "https://whattowatchxinny.vercel.app/",
+    url: "https://whattowatch.mustafalieren.tr/",
     description:
       "Find something to watch tonight. Search movies, series and people, and see where each title streams in your region. For movie night, start a session, share the code, and everyone swipes the same stack; the app shows what you all liked. No accounts, no tracking",
     note: "Redesigned overlay and a reworked concept. Coming soon as an app",
