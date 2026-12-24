@@ -1,4 +1,5 @@
-import { cvUrl, socials } from "../data/profile";
+import { portrait } from "../data/portrait";
+import { cvUrl, email, name, socials } from "../data/profile";
 import { projects } from "../data/projects";
 import * as output from "./output";
 import { parse } from "./parser";
@@ -28,8 +29,14 @@ const openTargets = new Map<string, string | undefined>([
 ]);
 
 const commandList: Command[] = [
-  { name: "help", usage: "help", description: "List available commands", run: () => print(help()) },
-  { name: "whoami", usage: "whoami", description: "Name, role and availability", run: () => print(output.whoami()) },
+  { name: "help", usage: "help", description: "List available commands", run: () => print(output.help(commandList)) },
+  { name: "welcome", usage: "welcome", description: "Show the welcome message", run: () => print(output.welcome()) },
+  {
+    name: "whoami",
+    usage: "whoami",
+    description: "Name, role and availability",
+    run: () => ({ lines: output.whoami(), art: { rows: portrait, label: `ASCII portrait of ${name}` } }),
+  },
   { name: "about", usage: "about", description: "Background and summary", run: () => print(output.about()) },
   { name: "skills", usage: "skills", description: "Technical skills and languages", run: () => print(output.skills()) },
   { name: "experience", usage: "experience", description: "Work history and references", run: () => print(output.experience()) },
@@ -46,6 +53,19 @@ const commandList: Command[] = [
     },
   },
   { name: "contact", usage: "contact", description: "Email and social links", run: () => print(output.contact()) },
+  { name: "socials", usage: "socials", description: "Social accounts", run: () => print(output.socialList()) },
+  {
+    name: "email",
+    usage: "email",
+    description: "Send me an email",
+    run: () => {
+      const url = `mailto:${email}`;
+      return {
+        lines: [{ segments: [{ text: "Opening your mail app: " }, { text: email, href: url }] }],
+        action: { type: "mail", url },
+      };
+    },
+  },
   {
     name: "open",
     usage: "open <target>",
@@ -74,6 +94,8 @@ const commandList: Command[] = [
     arg: { label: "file", values: [...files.keys()] },
     run: (file) => print(files.get(file)?.() ?? []),
   },
+  { name: "pwd", usage: "pwd", description: "Print the working directory", run: () => print([output.text("/home/visitor")]) },
+  { name: "echo", usage: "echo <text>", description: "Print the given text", freeText: true, run: (value) => print([output.text(value)]) },
   {
     name: "history",
     usage: "history",
@@ -93,11 +115,6 @@ const commandList: Command[] = [
 
 export const commands: ReadonlyMap<string, Command> = new Map(commandList.map((c) => [c.name, c]));
 
-function help(): Line[] {
-  const width = Math.max(...commandList.map((c) => c.usage.length)) + 2;
-  return commandList.map((c) => output.row(c.usage, width, { text: c.description }));
-}
-
 function usageError(command: Command, problem: string): CommandResult {
   return print([
     output.text(`${command.name}: ${problem}`),
@@ -116,6 +133,8 @@ export function execute(input: string, context: CommandContext): CommandResult {
       output.text(`command not found: ${input.trim()}. Type 'help' to see available commands.`),
     ]);
   }
+
+  if (command.freeText) return command.run(input.trim().replace(/^\S+\s*/, ""), context);
 
   const [arg, extra] = parsed.args;
   if (!command.arg) {

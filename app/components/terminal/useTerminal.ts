@@ -2,22 +2,15 @@ import { useState } from "react";
 import { useNavigate } from "react-router";
 import { complete } from "../../terminal/completion";
 import { parse } from "../../terminal/parser";
+import { welcome } from "../../terminal/output";
 import { execute } from "../../terminal/registry";
-import type { Action, Line } from "../../terminal/types";
+import type { Action, Art, Line } from "../../terminal/types";
 
-export type Entry = { kind: "input"; text: string } | { kind: "output"; lines: Line[] };
-
-const welcome: Entry = {
-  kind: "output",
-  lines: [
-    { segments: [{ text: "Welcome to Mustafa Ali Eren's portfolio terminal." }] },
-    { segments: [{ text: "Type 'help' to get started." }] },
-  ],
-};
+export type Entry = { kind: "input"; text: string } | { kind: "output"; lines: Line[]; art?: Art };
 
 export function useTerminal() {
   const navigate = useNavigate();
-  const [entries, setEntries] = useState<Entry[]>([welcome]);
+  const [entries, setEntries] = useState<Entry[]>([{ kind: "output", lines: welcome() }]);
   const [value, setValue] = useState("");
   const [history, setHistory] = useState<string[]>([]);
   // Position in history while browsing it; null means the draft is being edited.
@@ -33,6 +26,9 @@ export function useTerminal() {
       case "open":
         window.open(action.url, "_blank", "noopener,noreferrer");
         return;
+      case "mail":
+        window.location.assign(action.url);
+        return;
       case "navigate":
         navigate(action.to);
     }
@@ -43,8 +39,8 @@ export function useTerminal() {
 
     const nextHistory = [...history, input.trim()];
     setHistory(nextHistory);
-    const { lines, action } = execute(input, { history: nextHistory });
-    print({ kind: "input", text: input }, { kind: "output", lines });
+    const { lines, art, action } = execute(input, { history: nextHistory });
+    print({ kind: "input", text: input }, { kind: "output", lines, art });
     if (action) perform(action);
   }
 

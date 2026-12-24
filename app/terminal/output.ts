@@ -13,7 +13,7 @@ import {
   technicalSkills,
 } from "../data/profile";
 import { projects, type Project } from "../data/projects";
-import type { Line, Segment, Tone } from "./types";
+import type { Command, Line, Segment, Tone } from "./types";
 
 export const text = (value: string, tone?: Tone): Line => ({ segments: [{ text: value, tone }] });
 
@@ -114,9 +114,32 @@ export function projectDetails(p: Project): Line[] {
   ];
 }
 
+export function welcome(): Line[] {
+  return [text(`Welcome to ${name}'s portfolio terminal.`), text("Type 'help' to get started.")];
+}
+
+const socialLinks = (): Line[] =>
+  Object.entries(socials).map(([label, url]) => row(label, 10, link(url)));
+
 export function contact(): Line[] {
+  return [row("email", 10, { text: email, href: `mailto:${email}` }), ...socialLinks()];
+}
+
+export function socialList(): Line[] {
+  return [...socialLinks(), blank, text("Type 'open <name>' to open one, e.g. open github.", "muted")];
+}
+
+export function help(commands: readonly Command[]): Line[] {
+  const width = Math.max(...commands.map((c) => c.usage.length)) + 1;
+  const shortcuts = [
+    ["Tab", "autocomplete"],
+    ["Up / Down", "browse command history"],
+    ["Ctrl + L", "clear the terminal"],
+    ["Ctrl + C", "cancel the current line"],
+  ];
   return [
-    row("email", 10, { text: email, href: `mailto:${email}` }),
-    ...Object.entries(socials).map(([label, url]) => row(label, 10, link(url))),
+    ...commands.map((c) => row(c.usage, width, { text: "- ", tone: "muted" }, { text: c.description })),
+    blank,
+    ...shortcuts.map(([keys, effect]) => row(keys, width, { text: "- ", tone: "muted" }, { text: effect })),
   ];
 }

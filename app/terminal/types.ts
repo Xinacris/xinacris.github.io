@@ -14,14 +14,22 @@ export interface Line {
   segments: Segment[];
 }
 
+export interface Art {
+  rows: readonly string[];
+  label: string;
+}
+
 /** Side effects are described here and carried out by the UI. */
 export type Action =
   | { type: "clear" }
   | { type: "open"; url: string }
+  | { type: "mail"; url: string }
   | { type: "navigate"; to: string };
 
 export interface CommandResult {
   lines: Line[];
+  /** ASCII art shown to the right of the lines, or above them on small screens. */
+  art?: Art;
   action?: Action;
 }
 
@@ -36,6 +44,8 @@ export interface Command {
   description: string;
   /** Set when the command takes exactly one argument from a fixed list. */
   arg?: { label: string; values: readonly string[] };
-  /** `arg` is always one of `arg.values`: `execute` validates it first. */
+  /** Set when everything after the name is passed on exactly as typed. */
+  freeText?: true;
+  /** With `arg` set, the argument is always one of its values: `execute` validates it first. */
   run: (arg: string, context: CommandContext) => CommandResult;
 }

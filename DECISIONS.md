@@ -6,6 +6,10 @@
   argument `&&`, which `ls` rejects with its usage. `ls;whoami` is one unknown command name.
 - **The phone number stays in `routes/home.tsx`**, outside `app/data/`, so the terminal cannot import it.
 - **`contact` lists email and social links only**, not the website link shown on the home page.
+- **The `whoami` portrait is static text** in `app/data/portrait.ts`, generated once from
+  `public/assets/avatar.png`. If the avatar changes, regenerate it.
+- **`welcome`, `socials`, `email`, `echo`, `pwd` and the help layout** follow terminal.satnaing.dev.
+  `echo` is the only command that takes free text; it is still rendered as text only.
 - **Slugs drop the "Project" prefix**: `lumen` and `gungnir`.
 - **Languages are printed by `skills`, references by `experience`**, since they have no command of their own.
 - **History is kept in memory only.** It is lost on reload or when leaving `/terminal`.

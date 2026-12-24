@@ -1,4 +1,4 @@
-import type { Segment, Tone } from "../../terminal/types";
+import type { Line, Segment, Tone } from "../../terminal/types";
 import type { Entry } from "./useTerminal";
 
 const toneClass: Record<Tone, string> = {
@@ -43,7 +43,26 @@ export function TerminalEntry({ entry }: { entry: Entry }) {
     );
   }
 
-  return entry.lines.map(({ label, labelWidth = 0, segments }, i) => (
+  if (!entry.art) return <Lines lines={entry.lines} />;
+
+  return (
+    <div className="flex flex-col-reverse sm:flex-row sm:items-start gap-x-16 gap-y-3 py-3">
+      <div className="min-w-0">
+        <Lines lines={entry.lines} />
+      </div>
+      <pre
+        role="img"
+        aria-label={entry.art.label}
+        className="shrink-0 select-none font-sans text-[6.5px] sm:text-[7px] leading-none"
+      >
+        {entry.art.rows.join("\n")}
+      </pre>
+    </div>
+  );
+}
+
+function Lines({ lines }: { lines: Line[] }) {
+  return lines.map(({ label, labelWidth = 0, segments }, i) => (
     // The label is padded text with a hanging indent, not a column, so a copied
     // selection keeps each line in one piece.
     <div

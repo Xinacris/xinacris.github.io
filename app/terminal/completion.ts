@@ -32,6 +32,7 @@ export function complete(input: string): Completion {
   const head = words.length === 2 ? `${normalize(words[0])} ` : "";
   if (matches.length > 1) return { value: head + commonPrefix(matches), matches };
 
-  const takesArg = words.length === 1 && commands.get(matches[0])?.arg;
+  const match = words.length === 1 ? commands.get(matches[0]) : undefined;
+  const takesArg = match?.arg || match?.freeText;
   return { value: head + matches[0] + (takesArg ? " " : ""), matches: [] };
 }
