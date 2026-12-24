@@ -29,6 +29,14 @@ export const bio = [
   "I also like cooking a lot — if you have an interesting recipe, send it my way. All my friends are in love with my food; their words, not mine.",
 ];
 
+/** Terminal welcome text. Every claim here is also on the pages of the site. */
+export const intro = [
+  "Hi, I'm a frontend developer from Balıkesir, Turkey. I work with React and TypeScript, mostly on reusable, strictly typed UI components.",
+  "I started at Papara as an intern, became a full-time engineer within 8 months, and helped build the component library shared by 3 of its products.",
+  "My own projects include a dinner-decision app for couples, a movie-night picker, a D&D character creator and a mobile idle game.",
+  "I also cook a lot. If you have an interesting recipe, send it my way.",
+];
+
 export const technicalSkills = [
   "React", "Angular", "JavaScript", "TypeScript",
   "Tailwind CSS", "Git", "Storybook", "Next.js",

@@ -29,7 +29,7 @@ const openTargets = new Map<string, string | undefined>([
 
 const commandList: Command[] = [
   { name: "help", usage: "help", description: "List available commands", run: () => print(output.help(commandList)) },
-  { name: "welcome", usage: "welcome", description: "Name, role and availability", run: output.welcome },
+  { name: "welcome", usage: "welcome", description: "A short introduction", run: output.welcome },
   { name: "whoami", usage: "whoami", description: "Print the current user", run: () => print([output.text("visitor")]) },
   { name: "about", usage: "about", description: "Background and summary", run: () => print(output.about()) },
   { name: "skills", usage: "skills", description: "Technical skills and languages", run: () => print(output.skills()) },

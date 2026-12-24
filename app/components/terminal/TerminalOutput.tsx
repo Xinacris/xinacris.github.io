@@ -59,7 +59,7 @@ export function TerminalEntry({ entry }: { entry: Entry }) {
 
   return (
     <div className="flex flex-col-reverse sm:flex-row sm:items-start sm:justify-between gap-x-8 gap-y-3 py-3">
-      <div className="min-w-0">
+      <div className="min-w-0 max-w-[72ch]">
         <Lines lines={entry.lines} />
       </div>
       <pre

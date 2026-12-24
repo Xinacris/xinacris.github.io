@@ -1,10 +1,10 @@
 import { references, workExperience } from "../data/experience";
 import {
-  availability,
   bio,
   education,
   email,
   info,
+  intro,
   languages,
   name,
   role,
@@ -42,10 +42,9 @@ export function welcome(): CommandResult {
   return {
     lines: [
       heading(name),
-      text(role),
-      ...availability.map((item) => bullet({ text: item })),
+      text(role, "muted"),
       blank,
-      text(`Welcome to ${name}'s portfolio terminal.`),
+      ...intro.flatMap((paragraph) => [text(paragraph), blank]),
       text("Type 'help' to get started."),
     ],
     art: { rows: portrait, label: `ASCII portrait of ${name}` },

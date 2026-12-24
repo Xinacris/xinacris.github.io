@@ -22,9 +22,12 @@ export default function Terminal() {
     if (window.matchMedia("(pointer: fine)").matches) inputRef.current?.focus();
   }, []);
 
+  // Not on load: the introduction should be read from the top.
+  const loaded = useRef(false);
   useLayoutEffect(() => {
     const output = outputRef.current;
-    if (output) output.scrollTop = output.scrollHeight;
+    if (loaded.current && output) output.scrollTop = output.scrollHeight;
+    loaded.current = true;
   }, [entries]);
 
   // The native caret is hidden, so the drawn cursor has to follow the input's
