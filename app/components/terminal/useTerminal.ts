@@ -30,7 +30,9 @@ export function useTerminal() {
         window.location.assign(action.url);
         return;
       case "navigate":
-        navigate(action.to);
+        // The terminal build leaves for another domain, which the router cannot do.
+        if (action.to.startsWith("/")) navigate(action.to);
+        else window.location.assign(action.to);
     }
   }
 

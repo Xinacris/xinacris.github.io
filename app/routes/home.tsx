@@ -1,5 +1,7 @@
 import type { Route } from "./+types/home";
+import { Link } from "react-router";
 import { email, info, name, role, summary } from "../data/profile";
+import { terminalUrl } from "../site";
 
 const avatarImage = "/assets/avatar.png";
 
@@ -40,6 +42,13 @@ export default function Home({ loaderData }: Route.ComponentProps) {
           <p className="text-xs tracking-[0.2em] uppercase text-[#888] mt-1">
             {role} &nbsp;·&nbsp; <span className="text-[#8fbf8f]">Available</span>
           </p>
+          <Link
+            to={terminalUrl}
+            aria-label="Open the terminal"
+            className="inline-block mt-4 border border-[#3c3d41] hover:border-[#8fbf8f] px-3 py-1.5 text-xs text-[#e8e5de] no-underline! transition-colors"
+          >
+            <span className="text-[#8fbf8f]">~$</span> open terminal <span className="terminal-cursor">&nbsp;</span>
+          </Link>
         </div>
 
         {/* Contact row */}

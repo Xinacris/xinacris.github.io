@@ -6,8 +6,9 @@
       Verified: `/`, `/about`, `/experience`, `/projects` have identical DOM and pixels
       (nav excluded) at 1280px and 360px, compared with the build from `master`.
 - [x] Terminal core in `app/terminal/`: registry, parser, completion. No DOM access.
-- [x] `/terminal` route, UI, and "Terminal" link in the desktop and mobile nav.
+- [x] `/terminal` route and UI, linked from the home page.
       Verified in headless Chromium: every command, invalid input, keyboard, selection, 360px layout.
 - [x] The welcome screen shows an ASCII portrait; the prompt shows the current domain; added `welcome`, `socials`, `email`, `echo`, `pwd`.
 - [ ] Try the on-screen keyboard on a real iPhone and Android phone.
-- [ ] Merge to `master` (needs explicit approval; it deploys both sites).
+- [x] Merged to `master` with approval (2026-12-24).
+- [ ] Add `terminal.mustafalieren.tr` to the Coolify app, then set `VITE_TERMINAL_URL` in the main Docker build.

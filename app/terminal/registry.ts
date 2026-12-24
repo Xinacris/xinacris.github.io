@@ -1,5 +1,6 @@
 import { cvUrl, email, socials } from "../data/profile";
 import { projects } from "../data/projects";
+import { pageUrl } from "../site";
 import * as output from "./output";
 import { parse } from "./parser";
 import type { Command, CommandContext, CommandResult, Line } from "./types";
@@ -104,7 +105,7 @@ const commandList: Command[] = [
       ),
   },
   { name: "clear", usage: "clear", description: "Clear the screen", run: () => ({ lines: [], action: { type: "clear" } }) },
-  { name: "exit", usage: "exit", description: "Go back to the home page", run: () => ({ lines: [], action: { type: "navigate", to: "/" } }) },
+  { name: "exit", usage: "exit", description: "Go back to the home page", run: () => ({ lines: [], action: { type: "navigate", to: pageUrl("/") } }) },
 ];
 
 export const commands: ReadonlyMap<string, Command> = new Map(commandList.map((c) => [c.name, c]));

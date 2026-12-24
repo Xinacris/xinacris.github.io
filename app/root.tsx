@@ -6,13 +6,12 @@ import {
   Scripts,
   ScrollRestoration,
   useLocation,
+  useMatches,
 } from "react-router";
 
 import type { Route } from "./+types/root";
 import "./app.css";
-
-// Canonical origin: the site is also served at xinacris.github.io, which points here.
-const SITE_ORIGIN = "https://mustafalieren.tr";
+import { isTerminalSite, SITE_ORIGIN, terminalUrl } from "./site";
 
 export const meta: Route.MetaFunction = () => [
   { title: "Mustafa Ali Eren — Frontend Developer" },
@@ -60,14 +59,15 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const { pathname } = useLocation();
   const canonicalPath = pathname === "/" ? "/" : pathname.replace(/\/+$/, "");
   // The terminal fills the viewport and scrolls inside itself.
-  const isTerminal = canonicalPath === "/terminal";
+  const isTerminal = useMatches().some((match) => match.id === "routes/terminal");
+  const canonical = isTerminalSite ? terminalUrl : `${SITE_ORIGIN}${canonicalPath}`;
 
   return (
     <html lang="en">
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <link rel="canonical" href={`${SITE_ORIGIN}${canonicalPath}`} />
+        <link rel="canonical" href={canonical} />
         <Meta />
         <Links />
       </head>

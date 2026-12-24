@@ -21,4 +21,8 @@
 - **`/terminal` has no `clientLoader`**, unlike the other routes, so its content is in the prerendered HTML.
 - **The prompt sits outside the scrolling output**, so it stays visible while scrolling back.
   Below 640px the input gets its own line, because the prompt takes most of a 360px row.
+- **The terminal is linked from the home page, not the header.** The link is chosen at build time (`app/site.ts`):
+  `/terminal` on xinacris.github.io, `terminal.mustafalieren.tr` on mustafalieren.tr. No redirects between domains.
+- **`terminal.mustafalieren.tr` is a second build** with the terminal at `/`, served by the same container;
+  `nginx.conf` picks the folder by host name.
 - **`--terminal-height`** follows `visualViewport` while an on-screen keyboard is open, because `dvh` ignores it.

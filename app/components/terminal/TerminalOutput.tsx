@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from "react";
+import { isTerminalSite } from "../../site";
 import type { Line, Segment, Tone } from "../../terminal/types";
 import type { Entry } from "./useTerminal";
 
@@ -16,7 +17,7 @@ const useHost = () =>
   useSyncExternalStore(
     subscribe,
     () => window.location.hostname,
-    () => "mustafalieren.tr",
+    () => (isTerminalSite ? "terminal.mustafalieren.tr" : "mustafalieren.tr"),
   );
 
 export function Prompt() {
