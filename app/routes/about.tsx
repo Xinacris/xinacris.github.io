@@ -1,4 +1,5 @@
 import type { Route } from "./+types/about";
+import { availability, bio, education, languages, technicalSkills } from "../data/profile";
 
 export async function clientLoader() {
   return {};
@@ -9,36 +10,6 @@ export const meta: Route.MetaFunction = () => [
   { name: "description", content: "Skills, education, and background of Mustafa Ali Eren." },
 ];
 
-const technicalSkills = [
-  "React", "Angular", "JavaScript", "TypeScript",
-  "Tailwind CSS", "Git", "Storybook", "Next.js",
-  "React Native", "Python", "Supabase",
-];
-
-const education = [
-  {
-    degree: "Bachelor of Computer Science",
-    school: "Balikesir University",
-    period: "Sept 2017 — July 2023",
-  },
-  {
-    degree: "Erasmus Exchange Program",
-    school: "Politechnika Czestochowska, Poland",
-    period: "Oct 2021 — Feb 2022",
-  },
-];
-
-const languages = [
-  { lang: "English", level: "Advanced" },
-  { lang: "Turkish", level: "Native" },
-];
-
-const availability = [
-  "Available immediately",
-  "Remote-first",
-  "Open to Istanbul relocation",
-];
-
 export default function About() {
   return (
     <div className="px-4 py-10 max-w-3xl mx-auto space-y-4">
@@ -46,14 +17,18 @@ export default function About() {
       {/* Bio */}
       <div className="doc-surface rounded-sm p-8">
         <h2 className="section-label">About</h2>
-        <p className="text-sm text-[#e8e5de] leading-relaxed mb-3">
-          I studied at Balıkesir University and participated in the Erasmus programme,
-          spending one semester at Politechnika Czestochowska in Czestochowa, Poland.
-        </p>
-        <p className="text-sm text-[#e8e5de] leading-relaxed">
-          I also like cooking a lot — if you have an interesting recipe, send it my way.
-          All my friends are in love with my food; their words, not mine.
-        </p>
+        {bio.map((paragraph, i) => (
+          <p
+            key={i}
+            className={
+              i < bio.length - 1
+                ? "text-sm text-[#e8e5de] leading-relaxed mb-3"
+                : "text-sm text-[#e8e5de] leading-relaxed"
+            }
+          >
+            {paragraph}
+          </p>
+        ))}
       </div>
 
       {/* Technical Skills */}

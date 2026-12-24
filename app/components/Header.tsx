@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, NavLink } from "react-router";
+import { cvUrl } from "../data/profile";
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -41,7 +42,7 @@ export default function Header() {
           Projects
         </NavLink>
         <a
-          href="/Mustafa-Ali-Eren-May26.pdf"
+          href={cvUrl}
           target="_blank"
           rel="noopener noreferrer"
           className="transition-colors text-[#888] hover:text-[#e8e5de]"
@@ -84,7 +85,7 @@ export default function Header() {
             Projects
           </NavLink>
           <a
-            href="/Mustafa-Ali-Eren-May26.pdf"
+            href={cvUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="py-1 text-xs tracking-widest uppercase text-[#888] hover:text-[#e8e5de]"

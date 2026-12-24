@@ -1,4 +1,5 @@
 import type { Route } from "./+types/home";
+import { email, info, name, role, summary } from "../data/profile";
 
 const avatarImage = "/assets/avatar.png";
 
@@ -11,18 +12,6 @@ export async function clientLoader() {
 
 export const meta: Route.MetaFunction = () => [
   { title: "Mustafa Ali Eren — Frontend Developer" },
-];
-
-const summary = [
-  "3 years of production frontend experience shipping React + TypeScript across 3 distinct fintech products at one of Turkey's top digital payment platforms",
-  "Contributed to a shared UI component library used across 3 products — building reusable React + TypeScript components that reduced duplication and kept UI consistent at scale",
-  "Available immediately; open to remote or Istanbul-based roles",
-];
-
-const info = [
-  "born in 1999, balikesir, turkey",
-  "xinacris.github.io",
-  "completed mandatory military service in the Republic of Turkey",
 ];
 
 export default function Home({ loaderData }: Route.ComponentProps) {
@@ -46,17 +35,17 @@ export default function Home({ loaderData }: Route.ComponentProps) {
         {/* Name + title */}
         <div className="text-center mb-6 mt-2">
           <h1 className="text-xl font-bold tracking-widest uppercase text-[#e8e5de]">
-            {profile.name ?? "Mustafa Ali Eren"}
+            {profile.name ?? name}
           </h1>
           <p className="text-xs tracking-[0.2em] uppercase text-[#888] mt-1">
-            Frontend Developer &nbsp;·&nbsp; <span className="text-[#8fbf8f]">Available</span>
+            {role} &nbsp;·&nbsp; <span className="text-[#8fbf8f]">Available</span>
           </p>
         </div>
 
         {/* Contact row */}
         <div className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs text-[#888] mb-8 border-y border-[#3c3d41] py-3">
-          <a href="mailto:mustafalieren@proton.me" className="hover:text-[#e8e5de] transition-colors">
-            mustafalieren@proton.me
+          <a href={`mailto:${email}`} className="hover:text-[#e8e5de] transition-colors">
+            {email}
           </a>
           <span>+90 537 029 8131</span>
           <a
