@@ -1,3 +1,5 @@
+import { terminalUrl } from "../site";
+
 export interface Project {
   /** ASCII id used by the terminal commands. */
   slug: string;
@@ -13,6 +15,20 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+  {
+    slug: "terminal",
+    terminal: {
+      tagline: "you're looking at it",
+      about:
+        "This terminal. It only knows a fixed list of commands, so nothing you type is ever executed. No terminal library, just React and Tailwind, and the portrait is made from my avatar.",
+    },
+    name: "Terminal Portfolio",
+    stack: "React · TypeScript · Tailwind CSS",
+    status: "live",
+    url: terminalUrl,
+    description:
+      "This portfolio as a working terminal. Type commands to read about me, browse projects and open links, with command history, Tab completion and an ASCII portrait. Written from scratch without a terminal library, with a layout for phones too",
+  },
   {
     slug: "aksama-ne-var",
     terminal: {
