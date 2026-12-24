@@ -1,3 +1,4 @@
+import { useSyncExternalStore } from "react";
 import type { Line, Segment, Tone } from "../../terminal/types";
 import type { Entry } from "./useTerminal";
 
@@ -8,10 +9,21 @@ const toneClass: Record<Tone, string> = {
   strong: "text-[#e8e5de] font-bold",
 };
 
+// Prerendered HTML is shared by every domain, so it uses the canonical one and
+// the browser swaps in the domain the visitor is actually on.
+const subscribe = () => () => {};
+const useHost = () =>
+  useSyncExternalStore(
+    subscribe,
+    () => window.location.hostname,
+    () => "mustafalieren.tr",
+  );
+
 export function Prompt() {
+  const host = useHost();
   return (
     <>
-      <span className="text-[#8fbf8f]">visitor@mustafalieren</span>
+      <span className="text-[#8fbf8f]">visitor@{host}</span>
       <span className="text-[#888]">:~$ </span>
     </>
   );

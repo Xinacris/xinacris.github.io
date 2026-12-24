@@ -14,7 +14,7 @@ import {
 } from "../data/profile";
 import { portrait } from "../data/portrait";
 import { projects, type Project } from "../data/projects";
-import type { Art, Command, CommandResult, Line, Segment, Tone } from "./types";
+import type { Command, CommandResult, Line, Segment, Tone } from "./types";
 
 export const text = (value: string, tone?: Tone): Line => ({ segments: [{ text: value, tone }] });
 
@@ -37,28 +37,18 @@ const link = (href: string): Segment => ({ text: href.replace(/^https:\/\/(www\.
 
 const statusTone = (status: string): Tone => (status === "live" ? "accent" : "muted");
 
-const intro = (): Line[] => [
-  heading(name),
-  text(role),
-  ...availability.map((item) => bullet({ text: item })),
-];
-
-const art: Art = { rows: portrait, label: `ASCII portrait of ${name}` };
-
-export function whoami(): CommandResult {
-  return { lines: intro(), art };
-}
-
-/** Same as `whoami`, plus the greeting. Also printed when the terminal loads. */
+/** Also printed when the terminal loads. */
 export function welcome(): CommandResult {
   return {
     lines: [
-      ...intro(),
+      heading(name),
+      text(role),
+      ...availability.map((item) => bullet({ text: item })),
       blank,
       text(`Welcome to ${name}'s portfolio terminal.`),
       text("Type 'help' to get started."),
     ],
-    art,
+    art: { rows: portrait, label: `ASCII portrait of ${name}` },
   };
 }
 

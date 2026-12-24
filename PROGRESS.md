@@ -8,6 +8,6 @@
 - [x] Terminal core in `app/terminal/`: registry, parser, completion. No DOM access.
 - [x] `/terminal` route, UI, and "Terminal" link in the desktop and mobile nav.
       Verified in headless Chromium: every command, invalid input, keyboard, selection, 360px layout.
-- [x] `whoami` and the welcome screen show an ASCII portrait; added `welcome`, `socials`, `email`, `echo`, `pwd`.
+- [x] The welcome screen shows an ASCII portrait; the prompt shows the current domain; added `welcome`, `socials`, `email`, `echo`, `pwd`.
 - [ ] Try the on-screen keyboard on a real iPhone and Android phone.
 - [ ] Merge to `master` (needs explicit approval; it deploys both sites).

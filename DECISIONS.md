@@ -6,7 +6,9 @@
   argument `&&`, which `ls` rejects with its usage. `ls;whoami` is one unknown command name.
 - **The phone number stays in `routes/home.tsx`**, outside `app/data/`, so the terminal cannot import it.
 - **`contact` lists email and social links only**, not the website link shown on the home page.
-- **The `whoami` portrait is static text** in `app/data/portrait.ts`, generated once from
+- **`whoami` prints `visitor`**, the user in the prompt. Name, role and availability are in `welcome`.
+- **The prompt shows the domain being visited** (`location.hostname`). Prerendered HTML has `mustafalieren.tr`.
+- **The welcome portrait is static text** in `app/data/portrait.ts`, generated once from
   `public/assets/avatar.png`. If the avatar changes, regenerate it.
 - **`welcome`, `socials`, `email`, `echo`, `pwd` and the help layout** follow terminal.satnaing.dev.
   `echo` is the only command that takes free text; it is still rendered as text only.
