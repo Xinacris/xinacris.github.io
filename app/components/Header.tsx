@@ -41,6 +41,14 @@ export default function Header() {
         >
           Projects
         </NavLink>
+        <NavLink
+          to="/terminal"
+          className={({ isActive }) =>
+            `transition-colors ${isActive ? "text-[#e8e5de] font-bold" : "text-[#888] hover:text-[#e8e5de]"}`
+          }
+        >
+          Terminal
+        </NavLink>
         <a
           href={cvUrl}
           target="_blank"
@@ -83,6 +91,13 @@ export default function Header() {
             onClick={() => setIsMenuOpen(false)}
           >
             Projects
+          </NavLink>
+          <NavLink
+            to="/terminal"
+            className="py-1 text-xs tracking-widest uppercase text-[#888] hover:text-[#e8e5de]"
+            onClick={() => setIsMenuOpen(false)}
+          >
+            Terminal
           </NavLink>
           <a
             href={cvUrl}

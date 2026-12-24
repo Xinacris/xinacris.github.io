@@ -59,6 +59,8 @@ import Footer from "./components/Footer";
 export function Layout({ children }: { children: React.ReactNode }) {
   const { pathname } = useLocation();
   const canonicalPath = pathname === "/" ? "/" : pathname.replace(/\/+$/, "");
+  // The terminal fills the viewport and scrolls inside itself.
+  const isTerminal = canonicalPath === "/terminal";
 
   return (
     <html lang="en">
@@ -70,12 +72,18 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Links />
       </head>
       <body>
-        <div className="min-h-screen flex flex-col">
+        <div
+          className={
+            isTerminal
+              ? "h-[var(--terminal-height,100dvh)] overflow-hidden flex flex-col"
+              : "min-h-screen flex flex-col"
+          }
+        >
           <Header />
-          <div className="flex-grow">
+          <div className={isTerminal ? "flex-1 min-h-0" : "flex-grow"}>
             {children}
           </div>
-          <Footer />
+          {!isTerminal && <Footer />}
         </div>
         <ScrollRestoration />
         <Scripts />

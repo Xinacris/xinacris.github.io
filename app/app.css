@@ -52,3 +52,22 @@ a:hover {
   flex-shrink: 0;
   font-weight: 600;
 }
+
+.terminal-cursor {
+  background-color: #e8e5de;
+  color: #202124;
+  animation: terminal-blink 1.1s step-end infinite;
+}
+
+@keyframes terminal-blink {
+  50% {
+    background-color: transparent;
+    color: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .terminal-cursor {
+    animation: none;
+  }
+}
