@@ -13,6 +13,8 @@
   `public/assets/avatar.png`. If the avatar changes, regenerate it.
 - **`welcome`, `socials`, `email`, `echo`, `pwd` and the help layout** follow terminal.satnaing.dev.
   `echo` is the only command that takes free text; it is still rendered as text only.
+- **The terminal has its own wording and layout** instead of repeating the pages. The short texts sit next
+  to the originals in `app/data/` and state the same facts. The TMDB credit is printed word for word.
 - **Slugs drop the "Project" prefix**: `lumen` and `gungnir`.
 - **Languages are printed by `skills`, references by `experience`**, since they have no command of their own.
 - **History is kept in memory only.** It is lost on reload or when leaving `/terminal`.

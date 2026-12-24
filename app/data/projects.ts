@@ -1,6 +1,8 @@
 export interface Project {
   /** ASCII id used by the terminal commands. */
   slug: string;
+  /** The terminal's own wording. Keep the facts in line with the fields below. */
+  terminal: { tagline: string; about: string; next?: string };
   name: string;
   stack: string;
   status: string;
@@ -13,6 +15,11 @@ export interface Project {
 export const projects: Project[] = [
   {
     slug: "aksama-ne-var",
+    terminal: {
+      tagline: "settle what's for dinner, together",
+      about: "You and your household swipe on meals, your matches become the week's plan, and everyone shares one shopping list.",
+      next: "The demo is up; I'm still working on the full version.",
+    },
     name: "Akşama Ne Var",
     stack: "Next.js · Supabase",
     status: "WIP",
@@ -23,6 +30,11 @@ export const projects: Project[] = [
   },
   {
     slug: "whattowatch",
+    terminal: {
+      tagline: "find something everyone wants to watch",
+      about: "Look up movies, series and people and see where they stream in your region. On movie night, share a code, swipe through the same titles and see what everyone liked. Nobody needs an account, and nothing is tracked.",
+      next: "New overlay and concept are done. An app is on the way.",
+    },
     name: "WhatToWatch",
     stack: "Next.js · TMDB API",
     status: "live",
@@ -34,6 +46,10 @@ export const projects: Project[] = [
   },
   {
     slug: "lumen",
+    terminal: {
+      tagline: "scroll-driven site for a made-up studio",
+      about: "A portfolio for a studio that doesn't exist. Over 5,000 WebGL particles react as you scroll, GSAP keeps the project reveals in step, and the content comes from a headless CMS, with a fallback for when its API is down.",
+    },
     name: "Project Lumen",
     stack: "React · Three.js · GSAP",
     status: "live",
@@ -43,6 +59,10 @@ export const projects: Project[] = [
   },
   {
     slug: "dnd-character-creator",
+    terminal: {
+      tagline: "D&D characters in Turkish or English",
+      about: "Covers the full 5e and 5.5e character sheet, from ability scores to spell slots, right in the browser. There is no backend: characters are saved locally, and you can export or import them as a backup.",
+    },
     name: "D&D Character Creator",
     stack: "React · TS",
     status: "live",
@@ -52,6 +72,10 @@ export const projects: Project[] = [
   },
   {
     slug: "job-board-aggregator",
+    terminal: {
+      tagline: "sends me matching jobs on Telegram",
+      about: "Collects listings from RemoteOK, Arbeitnow, Himalayas and Remotive, filters them, drops the ones it has already seen and messages me the rest. It began as a Python + Playwright scraper and is now an n8n workflow.",
+    },
     name: "Job Board Aggregator",
     stack: "Python · Playwright · n8n",
     status: "WIP",
@@ -61,6 +85,10 @@ export const projects: Project[] = [
   },
   {
     slug: "gungnir",
+    terminal: {
+      tagline: "mobile idle game with a deep skill tree",
+      about: "An idle game for phones with a passive skill tree and close to endless builds. I design all of it myself: systems, interface and progression.",
+    },
     name: "Project Gungnir",
     stack: "React",
     status: "WIP",
