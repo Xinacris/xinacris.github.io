@@ -10,7 +10,7 @@ export type Entry = { kind: "input"; text: string } | { kind: "output"; lines: L
 
 export function useTerminal() {
   const navigate = useNavigate();
-  const [entries, setEntries] = useState<Entry[]>([{ kind: "output", lines: welcome() }]);
+  const [entries, setEntries] = useState<Entry[]>([{ kind: "output", ...welcome() }]);
   const [value, setValue] = useState("");
   const [history, setHistory] = useState<string[]>([]);
   // Position in history while browsing it; null means the draft is being edited.

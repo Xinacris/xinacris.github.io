@@ -1,5 +1,4 @@
-import { portrait } from "../data/portrait";
-import { cvUrl, email, name, socials } from "../data/profile";
+import { cvUrl, email, socials } from "../data/profile";
 import { projects } from "../data/projects";
 import * as output from "./output";
 import { parse } from "./parser";
@@ -30,13 +29,8 @@ const openTargets = new Map<string, string | undefined>([
 
 const commandList: Command[] = [
   { name: "help", usage: "help", description: "List available commands", run: () => print(output.help(commandList)) },
-  { name: "welcome", usage: "welcome", description: "Show the welcome message", run: () => print(output.welcome()) },
-  {
-    name: "whoami",
-    usage: "whoami",
-    description: "Name, role and availability",
-    run: () => ({ lines: output.whoami(), art: { rows: portrait, label: `ASCII portrait of ${name}` } }),
-  },
+  { name: "welcome", usage: "welcome", description: "Show the welcome message", run: output.welcome },
+  { name: "whoami", usage: "whoami", description: "Name, role and availability", run: output.whoami },
   { name: "about", usage: "about", description: "Background and summary", run: () => print(output.about()) },
   { name: "skills", usage: "skills", description: "Technical skills and languages", run: () => print(output.skills()) },
   { name: "experience", usage: "experience", description: "Work history and references", run: () => print(output.experience()) },

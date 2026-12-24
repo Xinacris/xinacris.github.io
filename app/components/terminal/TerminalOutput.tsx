@@ -46,14 +46,14 @@ export function TerminalEntry({ entry }: { entry: Entry }) {
   if (!entry.art) return <Lines lines={entry.lines} />;
 
   return (
-    <div className="flex flex-col-reverse sm:flex-row sm:items-start gap-x-16 gap-y-3 py-3">
+    <div className="flex flex-col-reverse sm:flex-row sm:items-start sm:justify-between gap-x-8 gap-y-3 py-3">
       <div className="min-w-0">
         <Lines lines={entry.lines} />
       </div>
       <pre
         role="img"
         aria-label={entry.art.label}
-        className="shrink-0 select-none font-sans text-[6.5px] sm:text-[7px] leading-none"
+        className="shrink-0 self-end sm:self-auto select-none font-sans text-[5px] sm:text-[7px] leading-none"
       >
         {entry.art.rows.join("\n")}
       </pre>
