@@ -11,4 +11,4 @@
 - [x] The welcome screen shows an ASCII portrait; the prompt shows the current domain; added `welcome`, `socials`, `email`, `echo`, `pwd`.
 - [ ] Try the on-screen keyboard on a real iPhone and Android phone.
 - [x] Merged to `master` with approval (2026-12-24).
-- [ ] Add `terminal.mustafalieren.tr` to the Coolify app, then set `VITE_TERMINAL_URL` in the main Docker build.
+- [x] `terminal.mustafalieren.tr` added to the Coolify app (domain + custom labels), and linked from mustafalieren.tr.

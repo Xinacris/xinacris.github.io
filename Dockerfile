@@ -7,10 +7,10 @@ COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
 # terminal.mustafalieren.tr: the terminal alone, at "/"
-RUN VITE_MAIN_SITE_URL=https://mustafalieren.tr VITE_TERMINAL_URL=https://terminal.mustafalieren.tr/ npm run build \
+RUN VITE_MAIN_SITE_URL=https://mustafalieren.tr npm run build \
     && mv build/client /terminal
 # mustafalieren.tr
-RUN npm run build
+RUN VITE_TERMINAL_URL=https://terminal.mustafalieren.tr/ npm run build
 
 FROM nginx:1.27-alpine
 COPY nginx.conf /etc/nginx/conf.d/default.conf

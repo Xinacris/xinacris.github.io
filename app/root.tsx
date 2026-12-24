@@ -11,7 +11,7 @@ import {
 
 import type { Route } from "./+types/root";
 import "./app.css";
-import { isTerminalSite, SITE_ORIGIN, terminalUrl } from "./site";
+import { SITE_ORIGIN, TERMINAL_ORIGIN } from "./site";
 
 export const meta: Route.MetaFunction = () => [
   { title: "Mustafa Ali Eren — Frontend Developer" },
@@ -60,7 +60,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const canonicalPath = pathname === "/" ? "/" : pathname.replace(/\/+$/, "");
   // The terminal fills the viewport and scrolls inside itself.
   const isTerminal = useMatches().some((match) => match.id === "routes/terminal");
-  const canonical = isTerminalSite ? terminalUrl : `${SITE_ORIGIN}${canonicalPath}`;
+  const canonical = isTerminal ? `${TERMINAL_ORIGIN}/` : `${SITE_ORIGIN}${canonicalPath}`;
 
   return (
     <html lang="en">

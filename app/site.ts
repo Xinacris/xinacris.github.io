@@ -6,6 +6,9 @@
 /** Canonical origin: xinacris.github.io serves the same pages and points here. */
 export const SITE_ORIGIN = "https://mustafalieren.tr";
 
+/** Canonical address of the terminal, whichever domain serves it. */
+export const TERMINAL_ORIGIN = "https://terminal.mustafalieren.tr";
+
 /** Where links to the terminal go. */
 export const terminalUrl: string = import.meta.env.VITE_TERMINAL_URL || "/terminal";
 
